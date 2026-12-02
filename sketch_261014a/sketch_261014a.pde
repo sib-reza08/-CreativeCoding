@@ -3,11 +3,18 @@
 
 int numStars = 1000; // instead of looping thousand times, instead i will set a specific amount and assign it to a variable so i can control the speed
 float[] starX = new float[numStars]; // stores x position of each star so they can move/twinkle
-float[] starY = new float[numStars]; // stores y position of each star
+float[] starY = new float[numStars]; // stores y position of each star so they can be placed as a point
 float[] starSpeedX = new float[numStars]; // very slow sideways drift for each star
 float[] starSpeedY = new float[numStars]; // very slow up/down drift for each star
 float[] starPhase = new float[numStars]; // offsets each star's twinkle timing so they don't all blink together
 float[] starSize = new float[numStars]; // slight size variation across stars
+
+// colour key for my moods, stored as a 3d array: [colour][0 = mood range, 1 = rgb colour][values]
+int[][][] moodKey = {
+  { {1, 4},  {255, 0, 0} },    // moods 1-4 are red
+  { {5, 7},  {255, 191, 0} },  // moods 5-7 are amber
+  { {8, 10}, {0, 255, 0} }     // moods 8-10 are green
+};
 
 
 
