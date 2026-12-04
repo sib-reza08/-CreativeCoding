@@ -100,6 +100,7 @@ void drawAnimatedStars() {
       for (int k = 0; k < moodKey.length; k++) {  // will check the colours
         if (m >= moodKey[k][0][0] && m <= moodKey[k][0][1]) { // will check to see if the mood value is in range of 1-10
           fill(moodKey[k][1][0], moodKey[k][1][1], moodKey[k][1][2]); // will use the colours 
+          
     
         }
       }
