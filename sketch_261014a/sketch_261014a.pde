@@ -65,7 +65,7 @@ void buildConstellations() { // this will create my random stars as a background
        for (int t = 0; t < dayTime.length; t++) { // will loop through the dayTime values 3 times, as it has 3 elements only
            int s = int(random(numStars)); // chooses a random star
            while (starMood[s] != 0) s = int(random(numStars)); // this will loop if the random star it chose is already is already taken. 
-           moodData[d][t] = s; // assigns the data to a star
+           moodStar[d][t] = s; // assigns the data to a star
            starMood[s] = moodData[d][t]; // assigns the star to a mood value
        
        }
