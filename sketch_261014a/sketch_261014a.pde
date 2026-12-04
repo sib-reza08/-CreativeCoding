@@ -64,7 +64,7 @@ void buildConstellations() { // this will create my random stars as a background
    for (int d = 0  ; d < moodData.length; d++) {  // this will loop through the data values in the moodData array 34 times, since it has 34 elements
        for (int t = 0; t < dayTime.length; t++) { // will loop through the dayTime values 3 times, as it has 3 elements only
            int s = int(random(numStars)); // chooses a random star
-           while (starMood[s] != 0) s = int(random(numStars)); // loop until all stars that are needed has been laballed as a mood star, so it loops 34 times
+           while (starMood[s] != 0) s = int(random(numStars)); // this will loop if the random star it chose is already is already taken. 
            moodData[d][t] = s; // assigns the data to a star
            starMood[s] = moodData[d][t]; // assigns the star to a mood value
        
@@ -91,10 +91,28 @@ void drawAnimatedStars() {
     float currentSize = starSize[i] * (0.85 + 0.25 * twinkle);
     float coreAlpha = map(twinkle, 0, 1, 90, 255); // smooth brightness change
 
-    fill(255, coreAlpha); // single star core without any outer glow
+    if (starMood[i] == 0) {
+      fill(255, coreAlpha);
+    } 
+    
+    else {
+      int m = starMood[i]; // the stars mood value from 1-10
+      for (int k = 0; k < moodKey.length; k++) {  // will check the colours
+        if (m >= moodKey[k][0][0] && m <= moodKey[k][0][1]) { // will check to see if the mood value is in range of 1-10
+          fill(moodKey[k][1][0], moodKey[k][1][1], moodKey[k][1][2]); // will use the colours 
+    
+        }
+      }
+    }
     ellipse(starX[i], starY[i], currentSize, currentSize);
-  }
-}
+    
+    
+    
+              
+        
+       
+   }
+ }
 
 
 
