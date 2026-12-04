@@ -28,7 +28,10 @@ int[][] moodData = { {7,6,8}, {4,3,2}, {5,6,4}, {7,8,9}, {6,5,4}, {1,5,6}, {10,8
                      {9,5,7}, {5,6,6}, {5,6,4}, {8,2,1}, {6,7,8}, {9,6,5}, {5,6,6}, {6,6,6},
                      {5,5,10}, {10,9,8}, {9,9,9}, {7,8,9}, {7,10,8}, {6,10,7}, {6,8,1},
                      {2,5,6}, {7,5,4}, {2,3,5} };
-
+                     
+int[][] moodStar = new int[34][3]; // This will store which star represents each day/time mood reading
+int[] starMood = new int[numStars]; // the mood value a star will represent
+ 
 
 void setup() {
   size(1440, 900);
@@ -51,12 +54,24 @@ void buildConstellations() { // this will create my random stars as a background
       starSpeedX[i] = random(-0.01, 0.01); // makes the stars move left and right super super slowly
       starSpeedY[i] = random(-0.01, 0.01); // makes the stars move up and down super super slowly
       starPhase[i] = random(TWO_PI); // this will randomly choose a twinkle cycle for the star
-      starSize[i] = random(1, 1); // this will make the stars look distant
-
-    
+      starSize[i] = random(1, 1); // this will make the stars look distant 
   
  }
-    
+ 
+   
+   for (int i = 0; i < numStars; i++) starMood[i] = 0; // this will reset all stars to a value of 0, meaning its not a mood star no more
+   
+   for (int d = 0  ; d < moodData.length; d++) {  // this will loop through the data values in the moodData array 34 times, since it has 34 elements
+       for (int t = 0; t < dayTime.length; t++) { // will loop through the dayTime values 3 times, as it has 3 elements only
+           int s = int(random(numStars)); // chooses a random star
+           while (starMood[s] != 0) s = int(random(numStars)); // loop until all stars that are needed has been laballed as a mood star, so it loops 34 times
+           moodData[d][t] = s; // assigns the data to a star
+           starMood[s] = moodData[d][t]; // assigns the star to a mood value
+       
+       }
+
+   }
+      
 }
 
 void drawAnimatedStars() {
@@ -93,3 +108,7 @@ void keyPressed() {
       saveFrame("random_mood_constellation.png");
     }
   }
+  
+  
+  
+  
