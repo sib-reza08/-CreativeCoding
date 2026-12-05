@@ -105,18 +105,20 @@ void drawAnimatedStars() {
         }
       }
     }
-    ellipse(starX[i], starY[i], currentSize, currentSize);
-    
-    
-    
-              
-        
+    ellipse(starX[i], starY[i], currentSize, currentSize);             
        
    }
  }
 
 
+class Constellations { // the class that will join my points together to form a constellation.
 
+  int lineAlpha; // this will store how see-through the lines will be
+  float lineWeight; // how thick the line will be
+
+
+}
+  
 
   
 void keyPressed() {
