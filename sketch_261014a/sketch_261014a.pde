@@ -77,12 +77,15 @@ void buildConstellations() { // this will create my random stars as a background
    }
    
    moodStarCount = 0; // calling the variable here and setting it to 0
-     if (starMood[i] != 0) { // this will check to see if the starMood value is is equal to 0 or not, if its not, then it is a star mood, and our variable before will increase by 1.
-       moodStarCount++; 
+     for (int i = 0; i < numStars; i++) {
+       if (starMood[i] != 0) { // this will check to see if the starMood value is is equal to 0 or not, if its not, then it is a star mood, and our variable before will increase by 1.
+        moodStarCount++; 
+      
      }
    }
-       
 }
+
+
 
 void drawAnimatedStars() {
   noStroke(); // keeps stars clean without outlines
