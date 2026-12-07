@@ -9,6 +9,7 @@ float[] starSpeedY = new float[numStars]; // very slow up/down drift for each st
 float[] starPhase = new float[numStars]; // offsets each star's twinkle timing so they don't all blink together
 float[] starSize = new float[numStars]; // slight size variation across stars
 //Constellations moodLines; // the variable i will use for the lines, (the weight and transparency)
+int moodStarCount; // a global variable that will be called later on to calculate the total amount of depicted mood stars on screen to be then printed out when a key is pressed.
 
 // colour key for my moods, stored as a 3d array: [colour][0 = mood range, 1 = rgb colour][values]
 int[][][] moodKey = {
@@ -74,7 +75,13 @@ void buildConstellations() { // this will create my random stars as a background
        }
 
    }
-      
+   
+   moodStarCount = 0; // calling the variable here and setting it to 0
+     if (starMood[i] != 0) { // this will check to see if the starMood value is is equal to 0 or not, if its not, then it is a star mood, and our variable before will increase by 1.
+       moodStarCount++; 
+     }
+   }
+       
 }
 
 void drawAnimatedStars() {
@@ -154,9 +161,10 @@ void keyPressed() {
       buildConstellations(); // Re-randomizes all star positions on demand for a cooler effect
    } else if (key == 's' || key == 'S') {
       saveFrame("random_mood_constellation.png");
-    }
+    } else if (key == 'c' || key == 'C') {
+      println("Mood stars on Screen: " + moodStarCount);
   }
   
-  
+} 
   
   
