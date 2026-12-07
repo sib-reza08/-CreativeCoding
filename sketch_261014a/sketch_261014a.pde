@@ -115,6 +115,15 @@ class Constellations { // the class that will join my points together to form a 
 
   int lineAlpha; // this will store how see-through the lines will be
   float lineWeight; // how thick the line will be
+  
+  Constellation(int a, float w) { // you can call this a constructor for the lines, it will run when the constellation is made. (constructor is a type of function that has no return type)
+    lineAlpha = a; // assign the variables to this so we can call them later on much simpler
+    lineWeight = w;
+    
+  }
+  
+  
+  
 
 
 }
