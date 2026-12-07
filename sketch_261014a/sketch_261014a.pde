@@ -8,7 +8,7 @@ float[] starSpeedX = new float[numStars]; // very slow sideways drift for each s
 float[] starSpeedY = new float[numStars]; // very slow up/down drift for each star
 float[] starPhase = new float[numStars]; // offsets each star's twinkle timing so they don't all blink together
 float[] starSize = new float[numStars]; // slight size variation across stars
-Constellation moodLines; // the variable i will use for the lines, (the weight and transparency)
+//Constellations moodLines; // the variable i will use for the lines, (the weight and transparency)
 
 // colour key for my moods, stored as a 3d array: [colour][0 = mood range, 1 = rgb colour][values]
 int[][][] moodKey = {
@@ -40,14 +40,14 @@ void setup() {
   background(0); //sets the background to black
   
   buildConstellations(); // initial canvas set up
-  moodLines =  new Constellation(100, 1); // transparency of line is at 100, so not that transparent, and not that opaque, and the line will be 1 pixel thick, so its not that fat.
+  //moodLines =  new Constellations(100, 1); // transparency of line is at 100, so not that transparent, and not that opaque, and the line will be 1 pixel thick, so its not that fat.
 
 }
 void draw() {
   // runs the code at 60 frames a second... hopefully
   
   background(0); // clears previous frame so moving/twinkling stars don't leave trails
-  moodLines.display(); // displays the lines.
+  //moodLines.display(); // displays the lines.
   drawAnimatedStars(); // updates and draws the slower twinkling stars every frame, for now the function does not exist, but i will create it now
 }
 void buildConstellations() { // this will create my random stars as a background, which will glow aswell for a nice spacey effecet
@@ -114,35 +114,35 @@ void drawAnimatedStars() {
  }
 
 
-class Constellations { // the class that will join my points together to form a constellation.
+//class Constellations { // the class that will join my points together to form a constellation.
 
-  int lineAlpha; // this will store how see-through the lines will be
-  float lineWeight; // how thick the line will be
+//  int lineAlpha; // this will store how see-through the lines will be
+//  float lineWeight; // how thick the line will be
   
-  Constellation(int a, float w) { // you can call this a constructor for the lines, it will run when the constellation is made. (constructor is a type of function that has no return type)
-    lineAlpha = a; // assign the variables to this so we can call them later on much simpler
-    lineWeight = w;
+//  Constellations(int a, float w) { // you can call this a constructor for the lines, it will run when the constellation is made. (constructor is a type of function that has no return type)
+//    lineAlpha = a; // assign the variables to this so we can call them later on much simpler
+//    lineWeight = w;
     
-  }
+//  }
   
-  void display() { // this function will draw the lines hopefully joining the mood stars in order.
-    stroke(255, lineAlpha);
-    strokeWeight(lineWeight);
+//  void display() { // this function will draw the lines hopefully joining the mood stars in order.
+//    stroke(255, lineAlpha);
+//    strokeWeight(lineWeight);
     
-    int prev = -1; // the minus 1 means no previous star yet, will be used to check if previous stars need joining or not
+//    int prev = -1; // the minus 1 means no previous star yet, will be used to check if previous stars need joining or not
     
-    for (int d = 0; d < moodData.length; d++) { // will loop through each day, the same loop that was used to assign the colours to the stars in the buildConstellatoins function
-       for (int t = 0; t < dayTime.length; t++) { // loops through the morning, midday, and evening things
-         int s = moodStar[d][t]; // the star for this reading
-         if (prev != -1) {
-           line(starX[prev], starY[prev], starX[s], starY[s]); // joins the previous stars to this star for that constellation effect
-         }
-         prev = s; // this star now becomes the previous star for the nect line
-       }
-    }
-    noStroke(); // turns outlines back off so the stars dont get them
-  }
-}
+//    for (int d = 0; d < moodData.length; d++) { // will loop through each day, the same loop that was used to assign the colours to the stars in the buildConstellatoins function
+//       for (int t = 0; t < dayTime.length; t++) { // loops through the morning, midday, and evening things
+//         int s = moodStar[d][t]; // the star for this reading
+//         if (prev != -1) {
+//           line(starX[prev], starY[prev], starX[s], starY[s]); // joins the previous stars to this star for that constellation effect
+//         }
+//         prev = s; // this star now becomes the previous star for the nect line
+//       }
+//    }
+//    noStroke(); // turns outlines back off so the stars dont get them
+//  }
+//}
          
         
   
