@@ -122,11 +122,26 @@ class Constellations { // the class that will join my points together to form a 
     
   }
   
-  
-  
-
-
+  void display() { // this function will draw the lines hopefully joining the mood stars in order.
+    stroke(255, lineAlpha);
+    strokeWeight(lineWeight);
+    
+    int prev = -1; // the minus 1 means no previous star yet, will be used to check if previous stars need joining or not
+    
+    for (int d = 0; d < moodData.length; d++) { // will loop through each day, the same loop that was used to assign the colours to the stars in the buildConstellatoins function
+       for (int t = 0; t < dayTime.length; t++) { // loops through the morning, midday, and evening things
+         int s = moodStar[d][t]; // the star for this reading
+         if (prev != -1) {
+           line(starX[prev], starY[prev], starX[s], starY[s]); // joins the previous stars to this star for that constellation effect
+         }
+         prev = s; // this star now becomes the previous star for the nect line
+       }
+    }
+    noStroke(); // turns outlines back off so the stars dont get them
+  }
 }
+         
+        
   
 
   
