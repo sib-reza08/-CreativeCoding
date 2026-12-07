@@ -8,6 +8,7 @@ float[] starSpeedX = new float[numStars]; // very slow sideways drift for each s
 float[] starSpeedY = new float[numStars]; // very slow up/down drift for each star
 float[] starPhase = new float[numStars]; // offsets each star's twinkle timing so they don't all blink together
 float[] starSize = new float[numStars]; // slight size variation across stars
+Constellation moodLines; // the variable i will use for the lines, (the weight and transparency)
 
 // colour key for my moods, stored as a 3d array: [colour][0 = mood range, 1 = rgb colour][values]
 int[][][] moodKey = {
@@ -39,12 +40,14 @@ void setup() {
   background(0); //sets the background to black
   
   buildConstellations(); // initial canvas set up
+  moodLines =  new Constellation(100, 1); // transparency of line is at 100, so not that transparent, and not that opaque, and the line will be 1 pixel thick, so its not that fat.
 
 }
 void draw() {
   // runs the code at 60 frames a second... hopefully
   
   background(0); // clears previous frame so moving/twinkling stars don't leave trails
+  moodLines.display(); // displays the lines.
   drawAnimatedStars(); // updates and draws the slower twinkling stars every frame, for now the function does not exist, but i will create it now
 }
 void buildConstellations() { // this will create my random stars as a background, which will glow aswell for a nice spacey effecet
